@@ -1,15 +1,17 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { FaGithub, FaLinkedinIn, FaEnvelope } from "react-icons/fa";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const { pathname } = useLocation();
 
   const links = [
     { label: "Home", href: "/", isLink: true },
     { label: "About", href: "#about" },
     { label: "Skills", href: "#experience" },
     { label: "Projects", href: "/projects", isLink: true },
+    { label: "Newsletter", href: "/newsletter", isLink: true },
     { label: "Contact", href: "#contact" },
   ];
 
@@ -25,16 +27,11 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           {/* Brand */}
           <div className="flex flex-col gap-4 md:col-span-2">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-500 flex items-center justify-center font-bold text-white text-sm">
-                AD
-              </div>
-              <div>
-                <h3 className="text-xl font-bold font-lobster bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">
-                  Amadou Diop
-                </h3>
-                <p className="text-xs text-slate-400 dark:text-slate-500">Junior Developer</p>
-              </div>
+            <div>
+              <h3 className="text-xl font-bold font-lobster bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">
+                Amadou Diop
+              </h3>
+              <p className="text-xs text-slate-400 dark:text-slate-500">Junior Developer</p>
             </div>
             <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed max-w-xs">
               Passionate about building modern web experiences with clean code and great design.
@@ -62,6 +59,10 @@ const Footer = () => {
               {links.map(({ label, href, isLink }) =>
                 isLink ? (
                   <Link key={label} to={href} className="text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-300 text-sm">
+                    {label}
+                  </Link>
+                ) : pathname !== "/" ? (
+                  <Link key={label} to="/" state={{ scrollTo: href }} className="text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-300 text-sm">
                     {label}
                   </Link>
                 ) : (
