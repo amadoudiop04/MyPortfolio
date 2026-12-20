@@ -1,5 +1,6 @@
 import React from "react";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
+import sonarCloudLogo from "../../Ressources/SonarCloud.svg";
 
 const skills = [
   {
@@ -11,25 +12,28 @@ const skills = [
       { name: "Node.js", icon: "nodejs/nodejs-original.svg", level: 70 },
       { name: "HTML", icon: "html5/html5-original.svg", level: 90 },
       { name: "CSS", icon: "css3/css3-original.svg", level: 85 },
+      { name: "Tailwind CSS", icon: "tailwindcss/tailwindcss-original.svg", level: 60 },
       { name: "React", icon: "react/react-original.svg", level: 80 },
+      { name: "Angular", icon: "angular/angular-original.svg", level: 60 },
+      { name: "Ionic", icon: "ionic/ionic-original.svg", level: 60 },
       { name: "Java", icon: "java/java-original.svg", level: 60 },
-      { name: "Csharp", icon: "csharp/csharp-original.svg", level: 65 },
+      { name: "Spring Boot", icon: "spring/spring-original.svg", level: 60 },
     ],
   },
   {
     title: "Tools & Databases",
     items: [
       { name: "Jira", icon: "jira/jira-original.svg", level: 70 },
+      { name: "SonarCloud", icon: sonarCloudLogo, isExternal: true, level: 60 },
       { name: "Docker", icon: "docker/docker-original.svg", level: 60 },
       { name: "Figma", icon: "figma/figma-original.svg", level: 75 },
       { name: "SQL", icon: "mysql/mysql-original.svg", level: 70 },
+      { name: "PostgreSQL", icon: "postgresql/postgresql-original.svg", level: 60 },
       { name: "Sqlite", icon: "sqlite/sqlite-original.svg", level: 75 },
-      {
-        name: "No-code Tool",
-        icon: "https://www.logoai.com/uploads/output/2025/02/17/340ef059721362bf72cc43085038428b.jpg",
-        isExternal: true,
-        level: 80,
-      },
+      { name: "Flutter", icon: "flutter/flutter-original.svg", level: 60 },
+      { name: "Swift", icon: "swift/swift-original.svg", level: 60 },
+      { name: "Xcode", icon: "xcode/xcode-original.svg", level: 60 },
+      { name: "Azure", icon: "azure/azure-original.svg", level: 60 },
       { name: "Linux", icon: "linux/linux-original.svg", level: 65 },
     ],
   },
@@ -89,7 +93,8 @@ const Experience = () => {
                           ? item.icon
                           : `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${item.icon}`
                       }
-                      alt={`${item.name} logo`}
+                      alt=""
+                      aria-hidden="true"
                       className="w-10 h-10 sm:w-12 sm:h-12 object-contain"
                       loading="lazy"
                     />

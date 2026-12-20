@@ -9,6 +9,7 @@ import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 
 const Forms = lazy(() => import("./pages/forms/forms"));
 const ProjectsPage = lazy(() => import("./pages/projects/projects"));
+const NewsletterPage = lazy(() => import("./pages/newsletter/newsletter"));
 
 const LoadingSpinner = () => (
   <div className="min-h-screen flex items-center justify-center">
@@ -53,6 +54,14 @@ const AppContent = () => {
               }
             />
             <Route
+              path="/newsletter/:slug?"
+              element={
+                <Suspense fallback={<LoadingSpinner />}>
+                  <NewsletterPage />
+                </Suspense>
+              }
+            />
+            <Route
               path="/forms"
               element={
                 <Suspense fallback={<LoadingSpinner />}>
@@ -65,7 +74,7 @@ const AppContent = () => {
       </main>
       <Footer />
       <BackToTop />
-      <SectionNav />
+      {location.pathname === "/" && <SectionNav />}
     </div>
   );
 };

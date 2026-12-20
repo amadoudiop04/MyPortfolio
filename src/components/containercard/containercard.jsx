@@ -38,7 +38,7 @@ const ContainerCard = () => {
                   <h4 className="text-lg font-bold text-slate-900 dark:text-white">Experience</h4>
                 </div>
                 <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-                  2+ years learning full stack development with hands-on projects
+                  3+ years learning full stack development with hands-on projects
                 </p>
               </article>
 
@@ -48,7 +48,7 @@ const ContainerCard = () => {
                   <h4 className="text-lg font-bold text-slate-900 dark:text-white">Education</h4>
                 </div>
                 <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-                  Bachelor's in Computer Science – Ynov Lyon
+                  Master's expert Full Stack Development in Computer Science – Ynov Toulouse
                 </p>
               </article>
             </div>
@@ -58,14 +58,6 @@ const ContainerCard = () => {
               <p className="text-slate-600 dark:text-slate-300 text-base leading-relaxed mb-4">
                 Amadou Diop is a passionate web developer from Senegal. Fascinated by technology since childhood, he continuously learns to excel in web development and software engineering.
               </p>
-              <div className="space-y-2">
-                <p className="text-slate-800 dark:text-slate-200 font-semibold">
-                  <span className="text-indigo-600 dark:text-indigo-400">📋 Looking for:</span>
-                </p>
-                <ul className="text-slate-600 dark:text-slate-300 text-sm space-y-1 ml-4">
-                  <li>✓ Work-study position (2 weeks company / 1 week school) starting September 2026</li>
-                </ul>
-              </div>
             </div>
 
             {/* Professional Experience Timeline */}
