@@ -1,5 +1,5 @@
 import React from "react";
-import { FaGithub, FaLinkedinIn, FaFileDownload } from "react-icons/fa";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import profileImage from "../../Ressources/AMADOU.jpg";
 import airFranceLogo from "../../Ressources/AirFrance.svg";
 import MaskedHeading from "./MaskedHeading";
@@ -62,20 +62,6 @@ const Container = () => {
 
             {/* Action Buttons */}
             <div className="flex flex-wrap gap-4">
-              <a
-                href=""
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative px-7 py-3.5 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl hover:shadow-indigo-600/40 transform hover:-translate-y-1 transition-all duration-300 flex items-center gap-2 overflow-hidden"
-                aria-label="Download my CV"
-              >
-                <span className="absolute inset-0 bg-gradient-to-r from-violet-600 to-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <span className="relative flex items-center gap-2">
-                  <FaFileDownload className="text-base" />
-                  Download CV
-                </span>
-              </a>
-
               <a
                 href="https://github.com/amadoudiop04"
                 target="_blank"
