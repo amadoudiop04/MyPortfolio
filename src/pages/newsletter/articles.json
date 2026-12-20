@@ -1,1 +1,52 @@
-[]
+[
+  {
+    "slug": "veille-technologique-six-familles-sources",
+    "title": "La veille technologique : six familles de sources pour rester informé",
+    "date": "2026-12-21",
+    "summary": "Avec les nombreuses ressources disponibles, la veille peut vite devenir difficile à organiser. Voici six familles de sources pour suivre les évolutions du domaine : agrégateurs RSS, agrégateurs communautaires, sources institutionnelles, conférences, code et modèles, et newsletters.",
+    "thumbnail": {
+      "src": "/newsletter/veille-technologique.jpeg",
+      "alt": "Illustration de veille technologique avec les mentions Angular, Spring et intelligence artificielle, à côté d’une personne pensive."
+    },
+    "sections": [
+      {
+        "heading": "Pourquoi faire de la veille ?",
+        "paragraphs": [
+          "Pour un développeur, faire de la veille technologique est une qualité presque innée. Pourtant, face aux centaines de ressources à disposition, il peut être difficile de rester au courant des dernières mises à jour, fonctionnalités et actualités du domaine. D’où l’intérêt de s’appuyer sur des sources réparties en six familles."
+        ]
+      },
+      {
+        "heading": "Six familles de sources",
+        "paragraphs": [
+          "Les agrégateurs RSS, les agrégateurs communautaires, les sources institutionnelles, les conférences, le code et les modèles (notamment sur GitHub), ainsi que les newsletters."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Agrégateur RSS — Feedly",
+        "url": "https://feedly.com/"
+      },
+      {
+        "label": "Agrégateur communautaire — Hacker News",
+        "url": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Source institutionnelle — MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/blog/"
+      },
+      {
+        "label": "Conférence — Google I/O",
+        "url": "https://io.google/"
+      },
+      {
+        "label": "Code et modèles — GitHub Trending",
+        "url": "https://github.com/trending"
+      },
+      {
+        "label": "Newsletter — Angular Love",
+        "url": "https://angular.love/"
+      }
+    ]
+  }
+]
