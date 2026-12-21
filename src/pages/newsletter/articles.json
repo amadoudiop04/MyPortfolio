@@ -1,51 +1,144 @@
 [
   {
     "slug": "veille-technologique-six-familles-sources",
-    "title": "La veille technologique : six familles de sources pour rester informé",
+    "title": "Veille technologique : 6 familles de sources pour rester à jour sans s’éparpiller",
     "date": "2026-12-21",
-    "summary": "Avec les nombreuses ressources disponibles, la veille peut vite devenir difficile à organiser. Voici six familles de sources pour suivre les évolutions du domaine : agrégateurs RSS, agrégateurs communautaires, sources institutionnelles, conférences, code et modèles, et newsletters.",
+    "summary": "Un nouveau framework, une mise à jour majeure, une IA qui fait le buzz… En développement, les nouveautés s’enchaînent. Impossible de tout suivre !",
     "thumbnail": {
       "src": "/newsletter/veille-technologique.jpeg",
       "alt": "Illustration de veille technologique avec les mentions Angular, Spring et intelligence artificielle, à côté d’une personne pensive."
     },
     "sections": [
       {
-        "heading": "Pourquoi faire de la veille ?",
         "paragraphs": [
-          "Pour un développeur, faire de la veille technologique est une qualité presque innée. Pourtant, face aux centaines de ressources à disposition, il peut être difficile de rester au courant des dernières mises à jour, fonctionnalités et actualités du domaine. D’où l’intérêt de s’appuyer sur des sources réparties en six familles."
+          "Un nouveau framework, une mise à jour majeure, une IA qui fait le buzz… En développement, les nouveautés s’enchaînent. Impossible de tout suivre !",
+          "Le secret ? Choisir les bonnes sources et les consulter au bon rythme."
         ]
       },
       {
-        "heading": "Six familles de sources",
+        "heading": "1. Les agrégateurs RSS : centraliser",
         "paragraphs": [
-          "Les agrégateurs RSS, les agrégateurs communautaires, les sources institutionnelles, les conférences, le code et les modèles (notamment sur GitHub), ainsi que les newsletters."
+          "Retrouve les publications de tes sites préférés au même endroit et sauvegarde les articles qui méritent ton attention."
+        ]
+      },
+      {
+        "heading": "2. Les agrégateurs communautaires : découvrir",
+        "paragraphs": [
+          "Repère les tendances grâce aux votes et aux échanges entre développeurs. Les commentaires sont parfois aussi instructifs que les articles !"
+        ]
+      },
+      {
+        "heading": "3. Les sources officielles : vérifier",
+        "paragraphs": [
+          "Pour distinguer les effets de mode des véritables évolutions, remonte à la source : documentations, blogs officiels et notes de version."
+        ]
+      },
+      {
+        "heading": "4. Les conférences : anticiper",
+        "paragraphs": [
+          "Découvre les grandes annonces et les retours d’expérience. La plupart des conférences proposent des rediffusions gratuites."
+        ]
+      },
+      {
+        "heading": "5. Le code et les modèles d’IA : expérimenter",
+        "paragraphs": [
+          "Explore les projets open source et teste les nouveaux modèles d’IA. Rien de tel que la pratique pour se faire sa propre opinion."
+        ]
+      },
+      {
+        "heading": "6. Les newsletters : gagner du temps",
+        "paragraphs": [
+          "Laisse des passionnés sélectionner les actualités et les ressources les plus pertinentes, directement dans ta boîte mail."
+        ]
+      },
+      {
+        "heading": "Une routine simple et efficace",
+        "paragraphs": [
+          "10 minutes par jour pour parcourir les actualités.",
+          "30 minutes par semaine pour approfondir les sujets intéressants.",
+          "1 heure par mois pour expérimenter une nouveauté.",
+          "Inutile de multiplier les abonnements. Commence avec deux ou trois sources et ajuste selon tes besoins."
+        ]
+      },
+      {
+        "paragraphs": [
+          "Une bonne veille ne se mesure pas au nombre d’articles lus, mais à ce que tu en retires.",
+          "Et toi, quelle est ta source de veille incontournable ? 👇"
         ]
       }
     ],
     "sources": [
       {
-        "label": "Agrégateur RSS — Feedly",
+        "label": "Agrégateurs RSS — Feedly",
         "url": "https://feedly.com/"
       },
       {
-        "label": "Agrégateur communautaire — Hacker News",
+        "label": "Agrégateurs RSS — Inoreader",
+        "url": "https://www.inoreader.com/fr/"
+      },
+      {
+        "label": "Agrégateurs RSS — FreshRSS",
+        "url": "https://freshrss.org/"
+      },
+      {
+        "label": "Agrégateurs communautaires — Hacker News",
         "url": "https://news.ycombinator.com/"
       },
       {
-        "label": "Source institutionnelle — MDN Web Docs",
-        "url": "https://developer.mozilla.org/en-US/blog/"
+        "label": "Agrégateurs communautaires — Reddit r/programming",
+        "url": "https://www.reddit.com/r/programming/"
       },
       {
-        "label": "Conférence — Google I/O",
+        "label": "Agrégateurs communautaires — daily.dev",
+        "url": "https://daily.dev/"
+      },
+      {
+        "label": "Sources officielles — MDN",
+        "url": "https://developer.mozilla.org/fr/"
+      },
+      {
+        "label": "Sources officielles — web.dev",
+        "url": "https://web.dev/"
+      },
+      {
+        "label": "Sources officielles — Angular Blog",
+        "url": "https://blog.angular.dev/"
+      },
+      {
+        "label": "Conférences — Google I/O",
         "url": "https://io.google/"
       },
       {
-        "label": "Code et modèles — GitHub Trending",
+        "label": "Conférences — Microsoft Build",
+        "url": "https://build.microsoft.com/"
+      },
+      {
+        "label": "Conférences — Devoxx France",
+        "url": "https://www.devoxx.fr/"
+      },
+      {
+        "label": "Code et modèles d’IA — GitHub Trending",
         "url": "https://github.com/trending"
       },
       {
-        "label": "Newsletter — Angular Love",
-        "url": "https://angular.love/"
+        "label": "Code et modèles d’IA — Best of JS",
+        "url": "https://bestofjs.org/"
+      },
+      {
+        "label": "Code et modèles d’IA — Hugging Face",
+        "url": "https://huggingface.co/models"
+      },
+      {
+        "label": "Newsletters — JavaScript Weekly",
+        "url": "https://javascriptweekly.com/"
+      },
+      {
+        "label": "Newsletters — Angular.letter",
+        "url": "https://angular.love/newsletter"
+      },
+      {
+        "label": "Newsletters — TLDR",
+        "url": "https://tldr.tech/"
       }
     ]
   }
