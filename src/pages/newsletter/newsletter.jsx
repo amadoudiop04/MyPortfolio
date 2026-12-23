@@ -73,16 +73,16 @@ const NewsletterPage = () => {
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {sortedArticles.map((entry) => (
             <li key={entry.slug}>
-              <article className="h-full overflow-hidden border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900">
-                <ArticleImage thumbnail={entry.thumbnail} className="aspect-video w-full object-cover" preview />
-                <div className="space-y-3 p-6">
-                  <ArticleDate date={entry.date} />
-                  <h2 className="text-xl font-bold">
-                    <Link to={`/newsletter/${entry.slug}`} className={linkClass}>{entry.title}</Link>
-                  </h2>
-                  <p className="text-slate-600 dark:text-slate-300">{entry.summary}</p>
-                </div>
-              </article>
+              <Link to={`/newsletter/${entry.slug}`} aria-label={entry.title} className="group block h-full">
+                <article className="h-full overflow-hidden border border-slate-300 bg-white transition-shadow group-hover:border-blue-400 group-hover:shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:group-hover:border-blue-500">
+                  <ArticleImage thumbnail={entry.thumbnail} className="aspect-video w-full object-cover" preview />
+                  <div className="space-y-3 p-6">
+                    <ArticleDate date={entry.date} />
+                    <h2 className={`text-xl font-bold ${linkClass}`}>{entry.title}</h2>
+                    <p className="text-slate-600 dark:text-slate-300">{entry.summary}</p>
+                  </div>
+                </article>
+              </Link>
             </li>
           ))}
         </ul>

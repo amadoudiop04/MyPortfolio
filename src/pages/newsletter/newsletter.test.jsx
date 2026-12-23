@@ -1,5 +1,6 @@
 import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import NewsletterPage from "./newsletter";
 
@@ -39,7 +40,7 @@ test("lists articles newest first and opens a complete article", () => {
     .toEqual(["Latest note", "First note"]);
   expect(screen.getByText("A short preview")).toBeTruthy();
 
-  fireEvent.click(screen.getByRole("link", { name: "Latest note" }));
+  fireEvent.click(screen.getByText("A short preview"));
 
   expect(screen.getByRole("heading", { level: 1, name: "Latest note" })).toBeTruthy();
   expect(screen.getByRole("img", { name: "A diagram of the project" }).getAttribute("src"))
@@ -47,6 +48,23 @@ test("lists articles newest first and opens a complete article", () => {
   expect(screen.getByText("An article paragraph.")).toBeTruthy();
   expect(screen.getByRole("link", { name: "React documentation" }).getAttribute("href"))
     .toBe("https://react.dev/");
+});
+
+test("opens an article when its preview image is clicked", () => {
+  renderNewsletter("/newsletter");
+
+  const card = screen.getByRole("link", { name: "Latest note" });
+  fireEvent.click(card.querySelector("img"));
+  expect(screen.getByRole("heading", { level: 1, name: "Latest note" })).toBeTruthy();
+});
+
+test("opens an article with the keyboard", () => {
+  renderNewsletter("/newsletter");
+
+  userEvent.tab();
+  expect(document.activeElement).toBe(screen.getByRole("link", { name: "Latest note" }));
+  userEvent.keyboard("{Enter}");
+  expect(screen.getByRole("heading", { level: 1, name: "Latest note" })).toBeTruthy();
 });
 
 test("provides a way back to the list for an unknown article URL", () => {
