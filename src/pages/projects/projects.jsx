@@ -170,7 +170,7 @@ const ProjectsPage = () => {
           className={`text-center mb-16 fall-item ${isVisible ? "fall-in" : ""}`}
           ref={ref}
         >
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-lobster bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent mb-4">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-lobster bg-gradient-to-r from-blue-700 to-sky-600 dark:from-blue-300 dark:to-sky-400 bg-clip-text text-transparent mb-4">
             All My Projects
           </h1>
           <p className="text-slate-500 dark:text-slate-400 text-lg">Explore my complete portfolio of work</p>
@@ -184,7 +184,7 @@ const ProjectsPage = () => {
               onClick={() => setSelectedFilter(tech)}
               className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${
                 selectedFilter === tech
-                  ? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-600/30 scale-105"
+                  ? "bg-gradient-to-r from-blue-600 to-sky-600 text-white shadow-lg shadow-blue-600/30 scale-105"
                   : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600"
               }`}
             >
@@ -205,7 +205,7 @@ const ProjectsPage = () => {
             {filteredProjects.map((project, index) => (
               <div
                 key={project.id}
-                className={`leaf-card ${isVisible ? "leaf-in" : ""} group relative rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700/50 hover:border-indigo-300 dark:hover:border-indigo-600/50 shadow-md hover:shadow-2xl hover:shadow-indigo-600/10 transition-colors duration-300 flex flex-col`}
+                className={`leaf-card ${isVisible ? "leaf-in" : ""} group relative rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700/50 hover:border-blue-300 dark:hover:border-blue-600/50 shadow-md hover:shadow-2xl hover:shadow-blue-600/10 transition-colors duration-300 flex flex-col`}
                 style={{
                   "--ld": `${index * 120}ms`,
                   "--lx": index % 2 === 0 ? "-28px" : "28px",
@@ -244,14 +244,14 @@ const ProjectsPage = () => {
                 <div className="p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="flex flex-col justify-between">
                     <div>
-                      <h3 className="text-3xl font-bold text-slate-900 dark:text-white mb-6 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-indigo-400 group-hover:to-violet-400 group-hover:bg-clip-text transition-all duration-300">
+                      <h3 className="text-3xl font-bold text-slate-900 dark:text-white mb-6 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-blue-700 group-hover:to-sky-600 dark:group-hover:from-blue-300 dark:group-hover:to-sky-400 group-hover:bg-clip-text transition-all duration-300">
                         {project.name}
                       </h3>
                       <div className="flex flex-wrap gap-2">
                         {project.technologies.map((tech, index) => (
                           <span
                             key={index}
-                            className="bg-slate-100 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-700 rounded-full px-3 py-1.5 text-sm text-slate-600 dark:text-slate-300 flex items-center gap-2 transition-all duration-300 hover:bg-slate-200 dark:hover:bg-slate-700/50 hover:border-indigo-300 dark:hover:border-indigo-600/30"
+                            className="bg-slate-100 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-700 rounded-full px-3 py-1.5 text-sm text-slate-600 dark:text-slate-300 flex items-center gap-2 transition-all duration-300 hover:bg-slate-200 dark:hover:bg-slate-700/50 hover:border-blue-300 dark:hover:border-blue-600/30"
                           >
                             {techLogos[tech] && (
                               <img
@@ -275,14 +275,14 @@ const ProjectsPage = () => {
                     <div className="flex gap-4 flex-wrap">
                       {project.github && (
                         <a href={project.github} target="_blank" rel="noopener noreferrer">
-                          <button className="px-6 py-2.5 rounded-lg text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white border border-slate-300 dark:border-slate-600 hover:bg-indigo-600 hover:border-indigo-600 hover:text-white transition-all duration-300 transform hover:-translate-y-1">
+                          <button className="px-6 py-2.5 rounded-lg text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white border border-slate-300 dark:border-slate-600 hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all duration-300 transform hover:-translate-y-1">
                             GitHub
                           </button>
                         </a>
                       )}
                       {project.demo && (
                         <a href={project.demo} target="_blank" rel="noopener noreferrer">
-                          <button className="px-6 py-2.5 rounded-lg text-sm font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl">
+                          <button className="px-6 py-2.5 rounded-lg text-sm font-semibold bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 text-white transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl">
                             Live Demo
                           </button>
                         </a>

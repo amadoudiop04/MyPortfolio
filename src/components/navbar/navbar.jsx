@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { FiSun, FiMoon } from "react-icons/fi";
 
 const NAV_ITEMS = [
@@ -11,20 +11,18 @@ const NAV_ITEMS = [
   { label: "Contact",  hash: "#contact", type: "anchor" },
 ];
 
+const HOME_SECTIONS = ["home", "about", "experience", "projects", "contact"];
+
 const Navbar = () => {
   const [isOpen, setIsOpen]   = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [isDark, setIsDark]   = useState(true);
-  const navigate  = useNavigate();
+  const [isDark, setIsDark]   = useState(() => localStorage.getItem("theme") === "dark");
+  const [activeSection, setActiveSection] = useState("home");
   const location  = useLocation();
 
   useEffect(() => {
-    const saved = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const startDark = saved ? saved === "dark" : prefersDark;
-    setIsDark(startDark);
-    document.documentElement.classList.toggle("dark", startDark);
-  }, []);
+    document.documentElement.classList.toggle("dark", isDark);
+  }, [isDark]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -32,15 +30,27 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  /* ─── Scroll to anchor after cross-page navigation ─── */
   useEffect(() => {
-    const target = location.state?.scrollTo;
-    if (!target) return;
-    const id = setTimeout(() => {
-      document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
-    }, 350);
-    return () => clearTimeout(id);
-  }, [location.state?.scrollTo]);
+    if (location.pathname !== "/") return undefined;
+
+    const updateActiveSection = () => {
+      const threshold = Math.max(100, window.innerHeight * 0.3);
+      let current = "home";
+      HOME_SECTIONS.forEach((id) => {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= threshold) current = id;
+      });
+      setActiveSection(current);
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
+  }, [location.pathname]);
 
   const toggleDark = () => {
     const next = !isDark;
@@ -51,50 +61,35 @@ const Navbar = () => {
 
   const closeMenu = () => setIsOpen(false);
 
-  const handleAnchorClick = (e, hash) => {
-    e.preventDefault();
-    closeMenu();
-    if (location.pathname === "/") {
-      document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
-    } else {
-      navigate("/", { state: { scrollTo: hash } });
-    }
-  };
-
   const isActivePage = (item) =>
-    item.type === "link" && (
-      location.pathname === item.to ||
-      (item.to === "/newsletter" && location.pathname.startsWith("/newsletter/"))
-    );
+    item.type === "anchor"
+      ? location.pathname === "/" && item.hash === `#${activeSection}`
+      : (
+        (item.to === "/" ? location.pathname === "/" && activeSection === "home" : location.pathname === item.to) ||
+        (item.to === "/newsletter" && location.pathname.startsWith("/newsletter/"))
+      );
 
   const renderNavItem = (item, mobile = false) => {
     const active = isActivePage(item);
 
     const desktopCls = `relative px-2 lg:px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
       active
-        ? "bg-gradient-to-r from-indigo-500/15 to-violet-500/15 text-indigo-600 dark:text-indigo-400 font-semibold"
+        ? "bg-gradient-to-r from-blue-500/15 to-sky-500/15 text-blue-600 dark:text-blue-400 font-semibold"
         : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5"
     }`;
 
     const mobileCls = `flex items-center gap-2 px-4 py-3 font-medium transition-all duration-200 rounded-xl ${
       active
-        ? "text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-500/10"
+        ? "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-500/10"
         : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70"
     }`;
 
     const cls = mobile ? mobileCls : desktopCls;
 
-    if (item.type === "anchor") {
-      return (
-        <a key={item.label} href={item.hash} onClick={(e) => handleAnchorClick(e, item.hash)} className={cls}>
-          {item.label}
-        </a>
-      );
-    }
     return (
-      <Link key={item.label} to={item.to} onClick={closeMenu} className={cls}>
+      <Link key={item.label} to={item.type === "anchor" ? `/${item.hash}` : item.to} onClick={closeMenu} className={cls} aria-current={active ? (item.type === "anchor" ? "location" : "page") : undefined}>
         {active && !mobile && (
-          <span className="absolute inset-0 rounded-full ring-1 ring-indigo-500/20" />
+          <span className="absolute inset-0 rounded-full ring-1 ring-blue-500/20" />
         )}
         {item.label}
       </Link>
@@ -111,7 +106,7 @@ const Navbar = () => {
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
         <Link to="/" onClick={closeMenu}>
-          <p className="text-lg font-bold bg-gradient-to-r from-indigo-500 to-violet-500 bg-clip-text text-transparent leading-tight">
+          <p className="text-lg font-bold bg-gradient-to-r from-blue-700 to-sky-600 dark:from-blue-300 dark:to-sky-400 bg-clip-text text-transparent leading-tight">
             Amadou Diop
           </p>
           <p className="text-xs text-slate-400 dark:text-slate-500 font-medium">Junior Developer</p>
@@ -138,9 +133,9 @@ const Navbar = () => {
             aria-expanded={isOpen}
             className="md:hidden flex flex-col gap-1.5 p-2 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-300"
           >
-            <span className={`block w-6 h-0.5 bg-gradient-to-r from-indigo-600 to-violet-500 transition-all duration-300 ${isOpen ? "rotate-45 translate-y-2" : ""}`} />
-            <span className={`block w-6 h-0.5 bg-gradient-to-r from-indigo-600 to-violet-500 transition-all duration-300 ${isOpen ? "opacity-0 scale-x-0" : ""}`} />
-            <span className={`block w-6 h-0.5 bg-gradient-to-r from-indigo-600 to-violet-500 transition-all duration-300 ${isOpen ? "-rotate-45 -translate-y-2" : ""}`} />
+            <span className={`block w-6 h-0.5 bg-gradient-to-r from-blue-600 to-sky-500 transition-all duration-300 ${isOpen ? "rotate-45 translate-y-2" : ""}`} />
+            <span className={`block w-6 h-0.5 bg-gradient-to-r from-blue-600 to-sky-500 transition-all duration-300 ${isOpen ? "opacity-0 scale-x-0" : ""}`} />
+            <span className={`block w-6 h-0.5 bg-gradient-to-r from-blue-600 to-sky-500 transition-all duration-300 ${isOpen ? "-rotate-45 -translate-y-2" : ""}`} />
           </button>
         </div>
       </nav>

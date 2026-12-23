@@ -5,10 +5,10 @@ const Statistics = () => {
   const [ref, isVisible] = useScrollAnimation({ threshold: 0.1 });
 
   const stats = [
-    { number: "2+", label: "Years of learning", icon: "💼", gradient: "from-indigo-500 to-violet-600" },
-    { number: "10+", label: "Projects completed", icon: "🚀", gradient: "from-violet-500 to-purple-600" },
-    { number: "15+", label: "Technologies", icon: "⚡", gradient: "from-indigo-400 to-violet-500" },
-    { number: "100%", label: "Passionate", icon: "🔥", gradient: "from-purple-500 to-indigo-500" },
+    { number: "2+", label: "Years of learning", icon: "💼", gradient: "from-blue-500 to-sky-600" },
+    { number: "10+", label: "Projects completed", icon: "🚀", gradient: "from-sky-500 to-blue-600" },
+    { number: "15+", label: "Technologies", icon: "⚡", gradient: "from-blue-400 to-sky-500" },
+    { number: "100%", label: "Passionate", icon: "🔥", gradient: "from-blue-500 to-blue-500" },
   ];
 
   return (
@@ -30,7 +30,7 @@ const Statistics = () => {
                 <div className="text-5xl sm:text-6xl mb-4 group-hover:scale-125 transition-transform duration-300 animate-float">
                   {stat.icon}
                 </div>
-                <div className={`text-4xl sm:text-5xl font-bold bg-gradient-to-r ${stat.gradient} bg-clip-text text-transparent mb-3`}>
+                <div className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-blue-700 to-sky-600 dark:from-blue-300 dark:to-sky-400 bg-clip-text text-transparent mb-3">
                   {stat.number}
                 </div>
                 <div className="text-slate-600 dark:text-slate-300 font-medium text-sm">{stat.label}</div>

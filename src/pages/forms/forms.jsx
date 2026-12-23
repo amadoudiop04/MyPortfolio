@@ -83,15 +83,15 @@ const Forms = () => {
 
   const inputBase =
     "w-full px-4 py-3 bg-white dark:bg-slate-900/50 backdrop-blur-sm border-2 text-slate-900 dark:text-white rounded-xl focus:outline-none transition-all placeholder-slate-400 dark:placeholder-slate-500 hover:border-slate-400 dark:hover:border-slate-600";
-  const inputNormal = "border-slate-300 dark:border-slate-700 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/20";
+  const inputNormal = "border-slate-300 dark:border-slate-700 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20";
   const inputError = "border-red-500 focus:border-red-600 focus:ring-4 focus:ring-red-600/20";
 
   return (
     <div className="min-h-screen py-20 px-4 sm:px-8 relative overflow-hidden">
       {/* Ambient background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div className="absolute top-20 -left-20 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-20 -right-20 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
+        <div className="absolute top-20 -left-20 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-20 -right-20 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
       </div>
 
       {/* Success toast */}
@@ -132,11 +132,11 @@ const Forms = () => {
           ref={ref}
         >
           {/* Decorative overlay */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-indigo-600/10 to-violet-500/10 rounded-full blur-3xl" />
+          <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-blue-600/10 to-sky-500/10 rounded-full blur-3xl" />
 
           <div className="relative z-10">
             <div className="text-center mb-10">
-              <h2 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent mb-3 font-lobster">
+              <h2 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-blue-700 to-sky-600 dark:from-blue-300 dark:to-sky-400 bg-clip-text text-transparent mb-3 font-lobster">
                 Get in Touch
               </h2>
               <p className="text-slate-500 dark:text-slate-400 text-lg">I'd love to hear from you! ✉️</p>
@@ -144,7 +144,7 @@ const Forms = () => {
 
             {/* Name */}
             <div className="mb-6 group">
-              <label htmlFor="name" className="block text-slate-700 dark:text-slate-300 font-semibold mb-2 group-focus-within:text-indigo-600 dark:group-focus-within:text-indigo-400 transition-colors">
+              <label htmlFor="name" className="block text-slate-700 dark:text-slate-300 font-semibold mb-2 group-focus-within:text-blue-600 dark:group-focus-within:text-blue-400 transition-colors">
                 Full Name *
               </label>
               <input
@@ -165,7 +165,7 @@ const Forms = () => {
 
             {/* Email */}
             <div className="mb-6 group">
-              <label htmlFor="email" className="block text-slate-700 dark:text-slate-300 font-semibold mb-2 group-focus-within:text-indigo-600 dark:group-focus-within:text-indigo-400 transition-colors">
+              <label htmlFor="email" className="block text-slate-700 dark:text-slate-300 font-semibold mb-2 group-focus-within:text-blue-600 dark:group-focus-within:text-blue-400 transition-colors">
                 E-mail Address *
               </label>
               <input
@@ -186,7 +186,7 @@ const Forms = () => {
 
             {/* Message */}
             <div className="mb-8 group">
-              <label htmlFor="message" className="block text-slate-700 dark:text-slate-300 font-semibold mb-2 group-focus-within:text-indigo-600 dark:group-focus-within:text-indigo-400 transition-colors">
+              <label htmlFor="message" className="block text-slate-700 dark:text-slate-300 font-semibold mb-2 group-focus-within:text-blue-600 dark:group-focus-within:text-blue-400 transition-colors">
                 Message * ({formData.message.length}/100)
               </label>
               <textarea
@@ -212,9 +212,9 @@ const Forms = () => {
               type="submit"
               disabled={isLoading}
               aria-label="Send contact form"
-              className="group relative w-full px-6 py-4 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold rounded-xl shadow-lg hover:shadow-2xl hover:shadow-indigo-600/40 transform hover:-translate-y-1 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-3 text-lg overflow-hidden"
+              className="group relative w-full px-6 py-4 bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 text-white font-bold rounded-xl shadow-lg hover:shadow-2xl hover:shadow-blue-600/40 transform hover:-translate-y-1 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-3 text-lg overflow-hidden"
             >
-              <span className="absolute inset-0 bg-gradient-to-r from-violet-600 to-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <span className="absolute inset-0 bg-gradient-to-r from-sky-600 to-blue-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <span className="relative flex items-center gap-3">
                 {isLoading ? (
                   <>

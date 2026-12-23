@@ -62,7 +62,7 @@ const Experience = () => {
         >
           <div className="text-center lg:text-left flex-1">
             <h2 className="text-xl sm:text-2xl text-slate-400 font-lobster mb-2">Explore My</h2>
-            <h3 className="text-3xl sm:text-5xl font-bold font-lobster bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">
+            <h3 className="text-3xl sm:text-5xl font-bold font-lobster bg-gradient-to-r from-blue-700 to-sky-600 dark:from-blue-300 dark:to-sky-400 bg-clip-text text-transparent">
               Skills
             </h3>
           </div>
@@ -73,11 +73,11 @@ const Experience = () => {
           {skills.map((section, index) => (
             <div
               key={index}
-              className={`bg-white dark:bg-gradient-to-br dark:from-slate-800 dark:to-slate-900/50 border border-slate-300 dark:border-slate-700/50 rounded-2xl p-8 shadow-md hover:shadow-xl hover:shadow-indigo-600/10 hover:-translate-y-1 transition-[box-shadow,transform] duration-300 fall-item ${isVisible ? "fall-in" : ""}`}
+              className={`bg-white dark:bg-gradient-to-br dark:from-slate-800 dark:to-slate-900/50 border border-slate-300 dark:border-slate-700/50 rounded-2xl p-8 shadow-md hover:shadow-xl hover:shadow-blue-600/10 hover:-translate-y-1 transition-[box-shadow,transform] duration-300 fall-item ${isVisible ? "fall-in" : ""}`}
               style={{ transitionDelay: `${120 + index * 110}ms` }}
             >
               <h4 className="text-xl font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
-                <div className="w-2 h-8 bg-gradient-to-b from-indigo-600 to-violet-500 rounded" />
+                <div className="w-2 h-8 bg-gradient-to-b from-blue-600 to-sky-500 rounded" />
                 {section.title}
               </h4>
 
@@ -100,7 +100,7 @@ const Experience = () => {
                     />
                     <div className="text-center">
                       <p className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">{item.name}</p>
-                      <span className="text-xs px-2 py-1 bg-indigo-600/20 text-indigo-600 dark:text-indigo-400 rounded-full inline-block mt-1">
+                      <span className="text-xs px-2 py-1 bg-blue-600/20 text-blue-700 dark:text-blue-400 rounded-full inline-block mt-1">
                         {getLevelLabel(item.level)}
                       </span>
                     </div>
@@ -113,11 +113,11 @@ const Experience = () => {
 
         {/* Certifications Section */}
         <div
-          className={`bg-white dark:bg-gradient-to-br dark:from-slate-800 dark:to-slate-900/50 border border-slate-300 dark:border-slate-700/50 rounded-2xl p-8 shadow-md hover:shadow-lg hover:shadow-indigo-600/10 fall-item ${isVisible ? "fall-in" : ""}`}
+          className={`bg-white dark:bg-gradient-to-br dark:from-slate-800 dark:to-slate-900/50 border border-slate-300 dark:border-slate-700/50 rounded-2xl p-8 shadow-md hover:shadow-lg hover:shadow-blue-600/10 fall-item ${isVisible ? "fall-in" : ""}`}
           style={{ transitionDelay: "340ms" }}
         >
           <h4 className="text-xl font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
-            <div className="w-2 h-8 bg-gradient-to-b from-indigo-600 to-violet-500 rounded" />
+            <div className="w-2 h-8 bg-gradient-to-b from-blue-600 to-sky-500 rounded" />
             Certifications
           </h4>
 
@@ -125,13 +125,13 @@ const Experience = () => {
             {certifications.map((cert, idx) => (
               <li
                 key={idx}
-                className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 p-4 bg-slate-100/50 dark:bg-slate-900/50 rounded-lg hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-300 border-l-2 border-indigo-600"
+                className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 p-4 bg-slate-100/50 dark:bg-slate-900/50 rounded-lg hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-300 border-l-2 border-blue-600"
               >
                 <div>
                   <p className="text-slate-900 dark:text-white font-semibold">{cert.name}</p>
                   <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">{cert.issuer}</p>
                 </div>
-                <span className="px-3 py-1 bg-violet-500/20 text-violet-600 dark:text-violet-300 rounded-full text-sm font-medium whitespace-nowrap">
+                <span className="px-3 py-1 bg-sky-500/20 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium whitespace-nowrap">
                   {cert.year}
                 </span>
               </li>

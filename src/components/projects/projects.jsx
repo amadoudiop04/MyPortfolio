@@ -180,7 +180,7 @@ const AnimatedProjectCards = () => {
           className={`text-center mb-12 fall-item ${isVisible ? "fall-in" : ""}`}
         >
           <h2 className="text-xl sm:text-2xl text-slate-400 font-lobster mb-2">Discover My</h2>
-          <h3 className="text-3xl sm:text-5xl font-bold font-lobster bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">
+          <h3 className="text-3xl sm:text-5xl font-bold font-lobster bg-gradient-to-r from-blue-700 to-sky-600 dark:from-blue-300 dark:to-sky-400 bg-clip-text text-transparent">
             Projects
           </h3>
         </div>
@@ -196,7 +196,7 @@ const AnimatedProjectCards = () => {
               onClick={() => setSelectedFilter(tech)}
               className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all duration-300 ${
                 selectedFilter === tech
-                  ? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-600/30 scale-105"
+                  ? "bg-gradient-to-r from-blue-600 to-sky-600 text-white shadow-lg shadow-blue-600/30 scale-105"
                   : "bg-slate-100 dark:bg-slate-800/70 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600"
               }`}
             >
@@ -215,7 +215,7 @@ const AnimatedProjectCards = () => {
             {filteredProjects.map((project, index) => (
               <div
                 key={project.id}
-                className={`leaf-card ${isVisible ? "leaf-in" : ""} group flex flex-col bg-white dark:bg-gradient-to-br dark:from-slate-800 dark:to-slate-900 border border-slate-300 dark:border-slate-700/50 rounded-2xl overflow-hidden shadow-md hover:border-indigo-300 dark:hover:border-indigo-600/40 transition-colors duration-300 hover:shadow-xl hover:shadow-indigo-600/10 hover:-translate-y-1`}
+                className={`leaf-card ${isVisible ? "leaf-in" : ""} group flex flex-col bg-white dark:bg-gradient-to-br dark:from-slate-800 dark:to-slate-900 border border-slate-300 dark:border-slate-700/50 rounded-2xl overflow-hidden shadow-md hover:border-blue-300 dark:hover:border-blue-600/40 transition-colors duration-300 hover:shadow-xl hover:shadow-blue-600/10 hover:-translate-y-1`}
                 style={{
                   "--ld": `${index * 100}ms`,
                   "--lx": index % 2 === 0 ? "-22px" : "22px",
@@ -290,7 +290,7 @@ const AnimatedProjectCards = () => {
                           href={project.demo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white rounded-lg transition-all duration-300 shadow-md"
+                          className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-semibold bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 text-white rounded-lg transition-all duration-300 shadow-md"
                           aria-label={`Live demo of ${project.name}`}
                         >
                           <FaExternalLinkAlt className="text-xs" />

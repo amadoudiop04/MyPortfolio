@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
+}
+
+:root.dark {
   color-scheme: dark;
 }
 
@@ -14,11 +18,19 @@
 
 html, body, #root {
   background-color: transparent;
+  color: #1e293b;
+}
+
+html.dark, html.dark body, html.dark #root {
   color: #f1f5f9;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+#about, #experience, #contact {
+  scroll-margin-top: 5rem;
 }
 
 body {
@@ -39,7 +51,7 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 3px solid rgba(99, 102, 241, 0.7);
+  outline: 3px solid rgba(59, 130, 246, 0.7);
   outline-offset: 3px;
   border-radius: 8px;
 }
@@ -53,7 +65,7 @@ select:focus-visible {
   color: #fff;
   padding: 8px 12px;
   border-radius: 8px;
-  border: 1px solid rgba(99, 102, 241, 0.4);
+  border: 1px solid rgba(59, 130, 246, 0.4);
   transition: top 0.2s ease;
 }
 
@@ -113,8 +125,8 @@ img {
 }
 
 @keyframes glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.5); }
+  0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(14, 165, 233, 0.5); }
 }
 
 .animate-fade-in {
@@ -180,11 +192,11 @@ img {
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #6366f1 0%, #8b5cf6 100%);
+  background: linear-gradient(180deg, #3b82f6 0%, #0ea5e9 100%);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #4f46e5 0%, #7c3aed 100%);
+  background: linear-gradient(180deg, #2563eb 0%, #0284c7 100%);
 }
 /* Dark mode scrollbar track */
 html.dark::-webkit-scrollbar-track {
@@ -193,10 +205,10 @@ html.dark::-webkit-scrollbar-track {
 /* Firefox */
 html {
   scrollbar-width: thin;
-  scrollbar-color: #6366f1 #e2e8f0;
+  scrollbar-color: #3b82f6 #e2e8f0;
 }
 html.dark {
-  scrollbar-color: #6366f1 #1e293b;
+  scrollbar-color: #3b82f6 #1e293b;
 }
 
 /* ─── Leaf Fall Keyframe ─── */

@@ -95,7 +95,7 @@ const SectionNav = () => {
               className={`pointer-events-none absolute right-full mr-3 px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap border shadow-md
                 transition-all duration-200
                 ${isActive
-                  ? "opacity-100 translate-x-0 text-indigo-600 dark:text-indigo-400 bg-white dark:bg-slate-800 border-indigo-300 dark:border-indigo-700"
+                  ? "opacity-100 translate-x-0 text-blue-600 dark:text-blue-400 bg-white dark:bg-slate-800 border-blue-300 dark:border-blue-700"
                   : "opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700"
                 }`}
             >
@@ -111,8 +111,8 @@ const SectionNav = () => {
             <span
               className={`block rounded-full border-2 transition-all duration-300 ${
                 isActive
-                  ? "w-3.5 h-3.5 bg-gradient-to-br from-indigo-500 to-violet-500 border-transparent shadow-[0_0_10px_rgba(99,102,241,0.55)]"
-                  : "w-2.5 h-2.5 bg-transparent border-slate-400 dark:border-slate-600 group-hover:border-indigo-400 group-hover:scale-110"
+                  ? "w-3.5 h-3.5 bg-gradient-to-br from-blue-500 to-sky-500 border-transparent shadow-[0_0_10px_rgba(59,130,246,0.55)]"
+                  : "w-2.5 h-2.5 bg-transparent border-slate-400 dark:border-slate-600 group-hover:border-blue-400 group-hover:scale-110"
               }`}
             />
           </button>

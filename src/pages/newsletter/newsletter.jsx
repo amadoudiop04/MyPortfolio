@@ -4,7 +4,7 @@ import articles from "./articles.json";
 
 const sortedArticles = [...articles].sort((a, b) => b.date.localeCompare(a.date));
 const dateFormatter = new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" });
-const linkClass = "font-medium text-indigo-700 underline underline-offset-4 dark:text-indigo-300";
+const linkClass = "font-medium text-blue-700 underline underline-offset-4 dark:text-blue-300";
 
 const ArticleDate = ({ date }) => (
   <time dateTime={date} className="text-sm text-slate-600 dark:text-slate-400">
@@ -66,14 +66,14 @@ const NewsletterPage = () => {
   return (
     <section className="mx-auto max-w-6xl px-4 py-12 sm:px-8" aria-labelledby="newsletter-title">
       <header className="mb-8 space-y-3">
-        <h1 id="newsletter-title" className="text-4xl font-bold text-slate-900 dark:text-white sm:text-5xl">Newsletter</h1>
+        <h1 id="newsletter-title" className="text-4xl font-bold bg-gradient-to-r from-blue-700 to-sky-600 dark:from-blue-300 dark:to-sky-400 bg-clip-text text-transparent sm:text-5xl">Newsletter</h1>
         <p className="text-lg text-slate-600 dark:text-slate-300">Articles on software development, projects, and what I learn along the way.</p>
       </header>
       {sortedArticles.length ? (
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {sortedArticles.map((entry) => (
             <li key={entry.slug}>
-              <article className="h-full overflow-hidden rounded-2xl border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900">
+              <article className="h-full overflow-hidden border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900">
                 <ArticleImage thumbnail={entry.thumbnail} className="aspect-video w-full object-cover" preview />
                 <div className="space-y-3 p-6">
                   <ArticleDate date={entry.date} />

@@ -100,11 +100,11 @@
 }
 
 .portfolio-heading .masked-heading__media {
-  background: linear-gradient(105deg, #4338ca, #7c3aed, #0369a1);
+  background: linear-gradient(105deg, #1d4ed8, #0284c7, #0369a1);
 }
 
 .dark .portfolio-heading .masked-heading__media {
-  background: linear-gradient(105deg, #a5b4fc, #e9d5ff, #7dd3fc);
+  background: linear-gradient(105deg, #93c5fd, #7dd3fc, #38bdf8);
 }
 
 @media (forced-colors: active) {
