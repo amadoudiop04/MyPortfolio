@@ -57,8 +57,8 @@ select:focus-visible {
 }
 
 .skip-link {
-  position: absolute;
-  top: -40px;
+  position: fixed;
+  top: 16px;
   left: 16px;
   z-index: 100;
   background: #0f172a;
@@ -66,11 +66,17 @@ select:focus-visible {
   padding: 8px 12px;
   border-radius: 8px;
   border: 1px solid rgba(59, 130, 246, 0.4);
-  transition: top 0.2s ease;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-200%);
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.skip-link:focus {
-  top: 16px;
+.skip-link:focus,
+.skip-link:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {

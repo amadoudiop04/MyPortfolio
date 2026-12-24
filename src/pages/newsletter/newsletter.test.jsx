@@ -39,6 +39,7 @@ test("lists articles newest first and opens a complete article", () => {
   expect(screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent))
     .toEqual(["Latest note", "First note"]);
   expect(screen.getByText("A short preview")).toBeTruthy();
+  expect(screen.getAllByText("1 min de lecture")).toHaveLength(2);
 
   fireEvent.click(screen.getByText("A short preview"));
 

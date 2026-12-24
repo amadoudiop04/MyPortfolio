@@ -6,10 +6,29 @@ const sortedArticles = [...articles].sort((a, b) => b.date.localeCompare(a.date)
 const dateFormatter = new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" });
 const linkClass = "font-medium text-blue-700 underline underline-offset-4 dark:text-blue-300";
 
+const getReadingTime = (article) => {
+  const text = [
+    article.title,
+    article.summary,
+    ...article.sections.flatMap(({ heading, paragraphs }) => [heading, ...paragraphs].filter(Boolean)),
+  ].join(" ");
+  const wordCount = text.trim().split(/\s+/).filter(Boolean).length;
+
+  return Math.max(1, Math.ceil(wordCount / 200));
+};
+
 const ArticleDate = ({ date }) => (
   <time dateTime={date} className="text-sm text-slate-600 dark:text-slate-400">
     {dateFormatter.format(new Date(date))}
   </time>
+);
+
+const ArticleMeta = ({ article }) => (
+  <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+    <ArticleDate date={article.date} />
+    <span aria-hidden="true">·</span>
+    <span>{getReadingTime(article)} min de lecture</span>
+  </div>
 );
 
 const ArticleImage = ({ thumbnail, className, preview = false }) => (
@@ -33,7 +52,7 @@ const NewsletterPage = () => {
           <article className="mt-8 space-y-8">
             <header className="space-y-3">
               <h1 className="text-3xl font-bold text-slate-900 dark:text-white sm:text-5xl">{article.title}</h1>
-              <ArticleDate date={article.date} />
+              <ArticleMeta article={article} />
               <p className="text-lg text-slate-600 dark:text-slate-300">{article.summary}</p>
             </header>
             <ArticleImage thumbnail={article.thumbnail} className="max-h-[32rem] w-full rounded-2xl object-contain" />
@@ -77,7 +96,7 @@ const NewsletterPage = () => {
                 <article className="h-full overflow-hidden border border-slate-300 bg-white transition-shadow group-hover:border-blue-400 group-hover:shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:group-hover:border-blue-500">
                   <ArticleImage thumbnail={entry.thumbnail} className="aspect-video w-full object-cover" preview />
                   <div className="space-y-3 p-6">
-                    <ArticleDate date={entry.date} />
+                    <ArticleMeta article={entry} />
                     <h2 className={`text-xl font-bold ${linkClass}`}>{entry.title}</h2>
                     <p className="text-slate-600 dark:text-slate-300">{entry.summary}</p>
                   </div>
