@@ -10,7 +10,7 @@ const Footer = () => {
     { label: "About", href: "#about" },
     { label: "Skills", href: "#experience" },
     { label: "Projects", href: "/projects", isLink: true },
-    { label: "Newsletter", href: "/newsletter", isLink: true },
+    { label: "Blog", href: "/blog", isLink: true },
     { label: "Contact", href: "#contact" },
   ];
 

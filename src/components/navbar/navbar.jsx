@@ -7,7 +7,7 @@ const NAV_ITEMS = [
   { label: "About",    hash: "#about",   type: "anchor" },
   { label: "Skills",   hash: "#experience", type: "anchor" },
   { label: "Projects", to: "/projects",  type: "link"   },
-  { label: "Newsletter", to: "/newsletter", type: "link" },
+  { label: "Blog",     to: "/blog",      type: "link"   },
   { label: "Contact",  hash: "#contact", type: "anchor" },
 ];
 
@@ -66,7 +66,7 @@ const Navbar = () => {
       ? location.pathname === "/" && item.hash === `#${activeSection}`
       : (
         (item.to === "/" ? location.pathname === "/" && activeSection === "home" : location.pathname === item.to) ||
-        (item.to === "/newsletter" && location.pathname.startsWith("/newsletter/"))
+        (item.to === "/blog" && location.pathname.startsWith("/blog/"))
       );
 
   const renderNavItem = (item, mobile = false) => {

@@ -1,5 +1,5 @@
 import React from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./navbar";
 import Footer from "../footer/footer";
@@ -22,7 +22,7 @@ const renderNavigation = (path) => render(
     <Location />
     <Routes>
       <Route path="/" element={["home", "about", "experience", "projects", "contact"].map((id) => <section id={id} key={id}>{id}</section>)} />
-      <Route path="/newsletter" element={<div>Newsletter page</div>} />
+      <Route path="/blog/:slug?" element={<div>Blog page</div>} />
     </Routes>
     <Footer />
   </MemoryRouter>
@@ -50,7 +50,7 @@ afterEach(() => {
 });
 
 test("navigates from another page to shareable anchors and scrolls on repeated clicks", () => {
-  renderNavigation("/newsletter");
+  renderNavigation("/blog");
 
   const about = screen.getAllByRole("link", { name: "About" })[0];
   expect(about.getAttribute("href")).toBe("/#about");
@@ -90,9 +90,21 @@ test("opens a shared anchor directly", () => {
   expect(window.scrollTo).not.toHaveBeenCalled();
 });
 
+test("links to the blog from the navigation and footer and marks the blog active on an article", () => {
+  renderNavigation("/blog/latest-note");
+
+  const menuLinks = within(screen.getByRole("banner")).getAllByRole("link", { name: "Blog" });
+  for (const link of menuLinks) {
+    expect(link.getAttribute("href")).toBe("/blog");
+    expect(link.getAttribute("aria-current")).toBe("page");
+  }
+  const footerLink = within(screen.getByRole("contentinfo")).getByRole("link", { name: "Blog" });
+  expect(footerLink.getAttribute("href")).toBe("/blog");
+});
+
 test("defaults to light even when the system prefers dark, and saves theme changes", () => {
   window.matchMedia.mockReturnValue({ matches: true });
-  renderNavigation("/newsletter");
+  renderNavigation("/blog");
 
   expect(document.documentElement.classList.contains("dark")).toBe(false);
   fireEvent.click(screen.getByRole("button", { name: "Toggle dark mode" }));
@@ -105,6 +117,6 @@ test("defaults to light even when the system prefers dark, and saves theme chang
 
 test("restores a saved dark theme", () => {
   localStorage.setItem("theme", "dark");
-  renderNavigation("/newsletter");
+  renderNavigation("/blog");
   expect(document.documentElement.classList.contains("dark")).toBe(true);
 });

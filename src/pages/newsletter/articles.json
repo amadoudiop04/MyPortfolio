@@ -11,134 +11,101 @@
     "sections": [
       {
         "paragraphs": [
-          "Un nouveau framework, une mise à jour majeure, une IA qui fait le buzz… En développement, les nouveautés s’enchaînent. Impossible de tout suivre !",
-          "Le secret ? Choisir les bonnes sources et les consulter au bon rythme."
+          { "text": "Le secret ? Choisir les bonnes sources et les consulter au bon rythme." }
         ]
       },
       {
         "heading": "1. Les agrégateurs RSS : centraliser",
         "paragraphs": [
-          "Retrouve les publications de tes sites préférés au même endroit et sauvegarde les articles qui méritent ton attention."
+          {
+            "text": "Retrouve les publications de tes sites préférés au même endroit et sauvegarde les articles qui méritent ton attention.",
+            "sources": [
+              { "label": "Feedly", "url": "https://feedly.com/" },
+              { "label": "Inoreader", "url": "https://www.inoreader.com/fr/" },
+              { "label": "FreshRSS", "url": "https://freshrss.org/" }
+            ]
+          }
         ]
       },
       {
         "heading": "2. Les agrégateurs communautaires : découvrir",
         "paragraphs": [
-          "Repère les tendances grâce aux votes et aux échanges entre développeurs. Les commentaires sont parfois aussi instructifs que les articles !"
+          {
+            "text": "Repère les tendances grâce aux votes et aux échanges entre développeurs. Les commentaires sont parfois aussi instructifs que les articles !",
+            "sources": [
+              { "label": "Hacker News", "url": "https://news.ycombinator.com/" },
+              { "label": "Reddit r/programming", "url": "https://www.reddit.com/r/programming/" },
+              { "label": "daily.dev", "url": "https://daily.dev/" }
+            ]
+          }
         ]
       },
       {
         "heading": "3. Les sources officielles : vérifier",
         "paragraphs": [
-          "Pour distinguer les effets de mode des véritables évolutions, remonte à la source : documentations, blogs officiels et notes de version."
+          {
+            "text": "Pour distinguer les effets de mode des véritables évolutions, remonte à la source : documentations, blogs officiels et notes de version.",
+            "sources": [
+              { "label": "MDN", "url": "https://developer.mozilla.org/fr/" },
+              { "label": "web.dev", "url": "https://web.dev/" },
+              { "label": "Angular Blog", "url": "https://blog.angular.dev/" }
+            ]
+          }
         ]
       },
       {
         "heading": "4. Les conférences : anticiper",
         "paragraphs": [
-          "Découvre les grandes annonces et les retours d’expérience. La plupart des conférences proposent des rediffusions gratuites."
+          {
+            "text": "Découvre les grandes annonces et les retours d’expérience. La plupart des conférences proposent des rediffusions gratuites.",
+            "sources": [
+              { "label": "Google I/O", "url": "https://io.google/" },
+              { "label": "Microsoft Build", "url": "https://build.microsoft.com/" },
+              { "label": "Devoxx France", "url": "https://www.devoxx.fr/" }
+            ]
+          }
         ]
       },
       {
         "heading": "5. Le code et les modèles d’IA : expérimenter",
         "paragraphs": [
-          "Explore les projets open source et teste les nouveaux modèles d’IA. Rien de tel que la pratique pour se faire sa propre opinion."
+          {
+            "text": "Explore les projets open source et teste les nouveaux modèles d’IA. Rien de tel que la pratique pour se faire sa propre opinion.",
+            "sources": [
+              { "label": "GitHub Trending", "url": "https://github.com/trending" },
+              { "label": "Best of JS", "url": "https://bestofjs.org/" },
+              { "label": "Hugging Face", "url": "https://huggingface.co/models" }
+            ]
+          }
         ]
       },
       {
         "heading": "6. Les newsletters : gagner du temps",
         "paragraphs": [
-          "Laisse des passionnés sélectionner les actualités et les ressources les plus pertinentes, directement dans ta boîte mail."
+          {
+            "text": "Laisse des passionnés sélectionner les actualités et les ressources les plus pertinentes, directement dans ta boîte mail.",
+            "sources": [
+              { "label": "JavaScript Weekly", "url": "https://javascriptweekly.com/" },
+              { "label": "Angular.letter", "url": "https://angular.love/newsletter" },
+              { "label": "TLDR", "url": "https://tldr.tech/" }
+            ]
+          }
         ]
       },
       {
         "heading": "Une routine simple et efficace",
         "paragraphs": [
-          "10 minutes par jour pour parcourir les actualités.",
-          "30 minutes par semaine pour approfondir les sujets intéressants.",
-          "1 heure par mois pour expérimenter une nouveauté.",
-          "Inutile de multiplier les abonnements. Commence avec deux ou trois sources et ajuste selon tes besoins."
+          { "text": "10 minutes par jour pour parcourir les actualités." },
+          { "text": "30 minutes par semaine pour approfondir les sujets intéressants." },
+          { "text": "1 heure par mois pour expérimenter une nouveauté." },
+          { "text": "Inutile de multiplier les abonnements. Commence avec deux ou trois sources et ajuste selon tes besoins." }
         ]
       },
       {
         "paragraphs": [
-          "Une bonne veille ne se mesure pas au nombre d’articles lus, mais à ce que tu en retires.",
-          "Et toi, quelle est ta source de veille incontournable ? 👇"
+          { "text": "Une bonne veille ne se mesure pas au nombre d’articles lus, mais à ce que tu en retires." },
+          { "text": "Et toi, quelle est ta source de veille incontournable ? 👇" }
         ]
-      }
-    ],
-    "sources": [
-      {
-        "label": "Agrégateurs RSS — Feedly",
-        "url": "https://feedly.com/"
-      },
-      {
-        "label": "Agrégateurs RSS — Inoreader",
-        "url": "https://www.inoreader.com/fr/"
-      },
-      {
-        "label": "Agrégateurs RSS — FreshRSS",
-        "url": "https://freshrss.org/"
-      },
-      {
-        "label": "Agrégateurs communautaires — Hacker News",
-        "url": "https://news.ycombinator.com/"
-      },
-      {
-        "label": "Agrégateurs communautaires — Reddit r/programming",
-        "url": "https://www.reddit.com/r/programming/"
-      },
-      {
-        "label": "Agrégateurs communautaires — daily.dev",
-        "url": "https://daily.dev/"
-      },
-      {
-        "label": "Sources officielles — MDN",
-        "url": "https://developer.mozilla.org/fr/"
-      },
-      {
-        "label": "Sources officielles — web.dev",
-        "url": "https://web.dev/"
-      },
-      {
-        "label": "Sources officielles — Angular Blog",
-        "url": "https://blog.angular.dev/"
-      },
-      {
-        "label": "Conférences — Google I/O",
-        "url": "https://io.google/"
-      },
-      {
-        "label": "Conférences — Microsoft Build",
-        "url": "https://build.microsoft.com/"
-      },
-      {
-        "label": "Conférences — Devoxx France",
-        "url": "https://www.devoxx.fr/"
-      },
-      {
-        "label": "Code et modèles d’IA — GitHub Trending",
-        "url": "https://github.com/trending"
-      },
-      {
-        "label": "Code et modèles d’IA — Best of JS",
-        "url": "https://bestofjs.org/"
-      },
-      {
-        "label": "Code et modèles d’IA — Hugging Face",
-        "url": "https://huggingface.co/models"
-      },
-      {
-        "label": "Newsletters — JavaScript Weekly",
-        "url": "https://javascriptweekly.com/"
-      },
-      {
-        "label": "Newsletters — Angular.letter",
-        "url": "https://angular.love/newsletter"
-      },
-      {
-        "label": "Newsletters — TLDR",
-        "url": "https://tldr.tech/"
       }
     ]
   }

@@ -1,5 +1,5 @@
 import React, { lazy, Suspense } from "react";
-import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter as Router, Navigate, Routes, Route, useLocation, useParams } from "react-router-dom";
 import { Footer, Navbar, Container, Containercard, Experience, AnimatedProjectCards, SectionNav } from "./components";
 import BackToTop from "./components/BackToTop/BackToTop";
 import Statistics from "./components/statistics/Statistics";
@@ -9,7 +9,15 @@ import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 
 const Forms = lazy(() => import("./pages/forms/forms"));
 const ProjectsPage = lazy(() => import("./pages/projects/projects"));
-const NewsletterPage = lazy(() => import("./pages/newsletter/newsletter"));
+const BlogPage = lazy(() => import("./pages/newsletter/newsletter"));
+
+const LegacyNewsletterRedirect = () => {
+  const { slug } = useParams();
+  const { search, hash } = useLocation();
+  const pathname = slug ? `/blog/${encodeURIComponent(slug)}` : "/blog";
+
+  return <Navigate to={{ pathname, search, hash }} replace />;
+};
 
 const LoadingSpinner = () => (
   <div className="min-h-screen flex items-center justify-center">
@@ -54,13 +62,14 @@ const AppContent = () => {
               }
             />
             <Route
-              path="/newsletter/:slug?"
+              path="/blog/:slug?"
               element={
                 <Suspense fallback={<LoadingSpinner />}>
-                  <NewsletterPage />
+                  <BlogPage />
                 </Suspense>
               }
             />
+            <Route path="/newsletter/:slug?" element={<LegacyNewsletterRedirect />} />
             <Route
               path="/forms"
               element={
